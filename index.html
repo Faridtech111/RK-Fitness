@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RK fitness</title>
+
+  <style>
+    :root {
+      --gold1: #d4af37;
+      --gold2: #f5d76e;
+      --silver: #c0c0c0;
+      --black: #0b0b0b;
+      --card: #141414;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(#000, #0b0b0b);
+      color: #fff;
+      scroll-behavior: smooth;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      width: 100%;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    nav h1 {
+      background: linear-gradient(45deg, var(--gold1), var(--gold2));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    nav a {
+      color: var(--silver);
+      margin-left: 20px;
+      text-decoration: none;
+    }
+
+    /* HERO */
+
+    .hero {
+      justify-content: flex-start;
+      padding-left: 8%;
+      text-align: left;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background: url('herog.png') center/cover no-repeat;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to right,
+          rgba(0, 0, 0, 0.85),
+          rgba(0, 0, 0, 0.6),
+          rgba(0, 0, 0, 0.3));
+    }
+
+    .hero div {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h2 {
+      font-size: 3.5rem;
+      background: linear-gradient(45deg, var(--gold1), var(--gold2));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--silver);
+      margin: 20px 0;
+    }
+
+    /* BUTTON */
+    .btn {
+      padding: 14px 30px;
+      border-radius: 30px;
+      border: 1px solid var(--gold1);
+      background: transparent;
+      color: var(--gold2);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: linear-gradient(45deg, var(--gold1), var(--gold2));
+      color: black;
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.7);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 100px 8%;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: 0.8s;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      color: var(--gold2);
+    }
+
+    /* FEATURES */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      text-align: center;
+      transition: 0.3s;
+      width: 400px;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+    }
+
+    /* GALLERY */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      filter: brightness(0.8);
+      transition: 0.3s;
+    }
+
+    .gallery img:hover {
+      filter: brightness(1);
+      transform: scale(1.05);
+    }
+
+    /* PLANS */
+    .plans {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+.card:nth-child(2){
+  border:2px solid var(--gold1);
+  transform:scale(1.05);
+}
+    .plan-list{
+  list-style:none;
+  margin-top:15px;
+  text-align:left;
+}
+
+.plan-list li{
+  color:var(--silver);
+  margin:8px 0;
+  position:relative;
+  padding-left:20px;
+}
+
+/* Gold tick icon */
+.plan-list li::before{
+  content:"✔";
+  position:absolute;
+  left:0;
+  color:var(--gold2);
+  font-weight:bold;
+}
+
+
+    .price {
+      font-size: 2rem;
+      color: var(--gold2);
+    }
+
+    /* STATS */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .stat h3 {
+      font-size: 2.5rem;
+      color: var(--gold2);
+    }
+
+    /* MAP */
+    iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+      border-radius: 10px;
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      background: linear-gradient(45deg, #1a1a1a, #000);
+      padding: 60px;
+      border-radius: 20px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    /* FLOAT */
+    .float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(45deg, var(--gold1), var(--gold2));
+      color: black;
+      padding: 15px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    /* FOOTER */
+    /* FOOTER */
+    .footer {
+      background: #000;
+      padding: 60px 8% 20px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .footer-box {
+      max-width: 250px;
+    }
+
+    .footer-box h2 {
+      background: linear-gradient(45deg, var(--gold1), var(--gold2));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .footer-box h3 {
+      color: var(--gold2);
+      margin-bottom: 10px;
+    }
+
+    .footer-box p {
+      color: var(--silver);
+      margin: 6px 0;
+    }
+
+    .footer-box a {
+      color: var(--silver);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-box a:hover {
+      color: var(--gold2);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      color: var(--silver);
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <h1>RK Fitness</h1>
+    <div>
+      <a href="#">Home</a>
+      <a href="#">Plans</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero show">
+    <div>
+      <h2>Elite Fitness Experience</h2>
+      <p>Train like a champion</p>
+      <button class="btn" onclick="contact()">Join Now</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why Choose Us</h2>
+    <div class="features">
+      <div class="card">Modern Equipment</div>
+      <div class="card">Expert Trainers</div>
+      <div class="card">Diet Plans</div>
+      <div class="card">Personal Training</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e">
+      <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b">
+      <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e">
+    </div>
+  </section>
+
+  <section>
+  <h2>Membership</h2>
+
+  <div class="plans">
+
+    <!-- MONTHLY -->
+    <div class="card">
+      <h3>Monthly</h3>
+      <p class="price">₹500</p>
+      <ul class="plan-list">
+        <li>All Equipment Access</li>
+        <li>All Machines Access</li>
+        <li>Cardio Zone Included</li>
+      </ul>
+    </div>
+
+    <!-- 3 MONTHS -->
+    <div class="card">
+      <h3>3 Months</h3>
+      <p class="price">₹1200</p>
+      <ul class="plan-list">
+        <li>All Equipment Access</li>
+        <li>All Machines Access</li>
+        <li>Shower Facility</li>
+        <li>Locker Facility</li>
+      </ul>
+    </div>
+
+    <!-- YEARLY -->
+    <div class="card">
+      <h3>Yearly</h3>
+      <p class="price">₹5000</p>
+      <ul class="plan-list">
+        <li>All Equipment Access</li>
+        <li>All Machines Access</li>
+        <li>Shower + Locker</li>
+        <li>Free Personal Training (1 Month)</li>
+        <li>Diet Plan Included</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+  <section>
+    <h2>Our Stats</h2>
+    <div class="stats">
+      <div class="stat">
+        <h3>500+</h3>
+        <p>Members</p>
+      </div>
+      <div class="stat">
+        <h3 data-count="4">0</h3>
+        <p>Trainers</p>
+      </div>
+      <div class="stat">
+        <h3>7+</h3>
+        <p>Years</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Our Location</h2>
+    <p style="text-align:center; color:#c0c0c0;">Mumbai, India</p>
+    <br>
+    <iframe src="https://maps.google.com/maps?q=Mumbai&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+  </section>
+
+  <section class="cta">
+    <h2>Start Your Fitness Journey Today</h2>
+    <br>
+    <button class="btn" onclick="contact()">Contact Now</button>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-container">
+
+      <!-- BRAND -->
+      <div class="footer-box">
+        <h2>RK Fitness</h2>
+        <p>Premium gym experience with world-class training.</p>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="footer-box">
+        <h3>Contact</h3>
+        <p>📞 +91 7977454440</p>
+        <p>📧 rkfitness@gmail.com</p>
+        <p>📍 Andheri West, Mumbai</p>
+      </div>
+
+      <!-- LINKS -->
+      <div class="footer-box">
+        <h3>Quick Links</h3>
+        <p><a href="#">Home</a></p>
+        <p><a href="#">Plans</a></p>
+        <p><a href="#">Contact</a></p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 RK Fitness | All Rights Reserved
+    </div>
+  </footer>
+
+  <div class="float" onclick="contact()">💬</div>
+
+  <script>
+    // CONTACT
+    function contact() {
+      window.open("https://wa.me/7977454440", "_blank");
+    }
+
+    // SCROLL ANIMATION
+    window.addEventListener("scroll", () => {
+      document.querySelectorAll("section").forEach(sec => {
+        if (sec.getBoundingClientRect().top < window.innerHeight - 100) {
+          sec.classList.add("show");
+        }
+      });
+    });
+
+    // COUNTER
+    const counters = document.querySelectorAll("[data-count]");
+    counters.forEach(counter => {
+      let update = () => {
+        let target = +counter.getAttribute("data-count");
+        let count = +counter.innerText;
+        let inc = target / 100;
+
+        if (count < target) {
+          counter.innerText = Math.ceil(count + inc);
+          setTimeout(update, 20);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      update();
+    });
+  </script>
+
+</body>
+
+</html>
